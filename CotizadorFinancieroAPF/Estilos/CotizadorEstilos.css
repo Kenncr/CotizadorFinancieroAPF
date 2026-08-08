@@ -1,0 +1,591 @@
+﻿/* ============================================================
+   Cotizacion.css — Sistema APF (Master + Formularios)
+   Fuente: Times New Roman | Paleta: Blanco, Beige, Azul, Negro
+   ============================================================ */
+
+/* ---------- RESET ---------- */
+*, *::before, *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+/* ---------- BASE ---------- */
+body {
+	font-family: 'Times New Roman', Times, serif;
+	background-color: #D8D8C0;
+	color: #000000;
+	min-height: 100vh;
+}
+
+/* ---------- LAYOUT PRINCIPAL ---------- */
+.form-card {
+	width: 100%;
+	max-width: 1200px;
+	margin: 30px auto;
+	background-color: #FFFFFF;
+	border: 1px solid #b5b5a0;
+	border-radius: 4px;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+}
+
+/* ---------- HEADER ---------- */
+.form-header {
+	background-color: #1693A5;
+	color: #FFFFFF;
+	padding: 20px 30px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+	.form-header h1 {
+		font-size: 20px;
+		margin: 0;
+	}
+
+	.form-header p {
+		font-size: 13px;
+		opacity: 0.9;
+	}
+
+/* ---------- BODY (MENU + CONTENIDO) ---------- */
+.form-body {
+	padding: 25px 30px;
+}
+
+/* ---------- LAYOUT CONTENIDO CON DOS COLUMNAS ---------- */
+.form-content-wrapper {
+	display: flex;
+	gap: 25px;
+}
+
+/* Panel izquierdo (formulario) */
+.form-left-panel {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Panel derecho (resultados) */
+.form-right-panel {
+	flex: 0 0 400px;
+	min-width: 300px;
+}
+
+/* Contenedor flex */
+.layout-flex {
+	display: flex;
+	gap: 20px;
+}
+
+/* ---------- SIDEBAR / MENU ---------- */
+.sidebar {
+	width: 220px;
+	background-color: #f5f5ee;
+	border: 1px solid #c8c8b0;
+	border-radius: 4px;
+	padding: 15px 0;
+}
+
+	/* Links menú */
+	.sidebar a {
+		display: block;
+		padding: 10px 20px;
+		text-decoration: none;
+		color: #000000;
+		font-size: 14px;
+		border-bottom: 1px solid #e0e0d0;
+		transition: all 0.2s;
+	}
+
+		.sidebar a:hover {
+			background-color: #1693A5;
+			color: #FFFFFF;
+		}
+
+/* ---------- CONTENIDO ---------- */
+.content-area {
+	flex: 1;
+}
+
+/* ---------- SECCIONES ---------- */
+.form-section {
+	margin-bottom: 30px;
+}
+
+.form-section-right {
+	display: flex;
+	justify-content: flex-end; /* mueve el contenido a la derecha */
+}
+
+.section-title {
+	font-size: 13px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #1693A5;
+	border-bottom: 2px solid #1693A5;
+	padding-bottom: 5px;
+	margin-bottom: 15px;
+}
+
+/* ---------- FILAS ---------- */
+.field-row {
+	display: grid;
+	grid-template-columns: 210px 1fr;
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+/* ---------- LABELS ---------- */
+.field-label {
+	font-size: 14px;
+	font-weight: bold;
+	text-align: right;
+}
+
+	.field-label.required::after {
+		content: " *";
+		color: #c0392b;
+	}
+
+/* ---------- INPUTS ---------- */
+.form-control {
+	font-family: 'Times New Roman', Times, serif;
+	font-size: 14px;
+	border: 1px solid #9a9a85;
+	border-radius: 3px;
+	padding: 7px 10px;
+	width: 100%;
+	background-color: #FFFFFF;
+}
+
+	.form-control:focus {
+		border-color: #1693A5;
+		box-shadow: 0 0 0 3px rgba(22, 147, 165, 0.18);
+		outline: none;
+	}
+
+/* ---------- RESULTADOS ---------- */
+.results-section {
+	background-color: #f5f5ee;
+	border: 1px solid #c8c8b0;
+	border-radius: 4px;
+	padding: 20px;
+	margin-bottom: 30px;
+}
+
+.result-row {
+	display: grid;
+	grid-template-columns: 210px 1fr;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.result-value {
+	text-align: right;
+	font-weight: bold;
+	background-color: #e8e8dc;
+	padding: 7px 10px;
+	border: 1px solid #c0c0a8;
+}
+
+/* Botones de exportación */
+.export-buttons {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid #c8c8b0;
+}
+
+	.export-buttons .btn {
+		flex: 1;
+		text-align: center;
+	}
+
+/* ---------- BOTONES ---------- */
+.btn-row {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+.btn {
+	font-family: 'Times New Roman', Times, serif;
+	padding: 8px 20px;
+	font-weight: bold;
+	border-radius: 3px;
+	cursor: pointer;
+	border: none;
+}
+
+/* Botón principal */
+.btn-primary {
+	background-color: #1693A5;
+	color: white;
+}
+
+	.btn-primary:hover {
+		background-color: #117a8a;
+	}
+
+/* Secundario */
+.btn-secondary {
+	background-color: white;
+	border: 1px solid #1693A5;
+	color: #1693A5;
+}
+
+/* Peligro */
+.btn-danger {
+	background-color: white;
+	border: 1px solid #c0392b;
+	color: #c0392b;
+}
+
+/* Info */
+.btn-info {
+	background-color: #17a2b8;
+	color: white;
+}
+
+	.btn-info:hover {
+		background-color: #138496;
+	}
+
+/* Success */
+.btn-success {
+	background-color: #28a745;
+	color: white;
+}
+
+	.btn-success:hover {
+		background-color: #218838;
+	}
+
+
+
+/* ---------- FOOTER ---------- */
+.form-footer {
+	background-color: #f0f0e6;
+	border-top: 1px solid #D8D8C0;
+	padding: 10px 30px;
+	font-size: 12px;
+	text-align: right;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+
+	.layout-flex {
+		flex-direction: column;
+	}
+
+	.sidebar {
+		width: 100%;
+	}
+
+	.form-content-wrapper {
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.form-left-panel,
+	.form-right-panel {
+		flex: 1;
+	}
+
+	.form-right-panel {
+		flex: 0 0 auto;
+	}
+
+	.field-row,
+	.result-row {
+		grid-template-columns: 1fr;
+	}
+
+	.field-label {
+		text-align: left;
+	}
+}
+
+
+/* ---------- TABLAS ---------- */
+
+.table-container {
+	width: 100%;
+	overflow-x: auto;
+	margin-bottom: 25px;
+}
+
+/* tabla base */
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: 'Times New Roman', Times, serif;
+	font-size: 14px;
+	background-color: #FFFFFF;
+	border: 1px solid #c8c8b0;
+}
+
+	/* encabezado */
+	.table thead {
+		background-color: #1693A5;
+		color: #FFFFFF;
+	}
+
+	.table th {
+		padding: 8px 10px;
+		text-align: left;
+		font-weight: bold;
+		border-right: 1px solid #117a8a;
+		white-space: nowrap;
+	}
+
+		.table th:last-child {
+			border-right: none;
+		}
+
+	/* filas */
+	.table td {
+		padding: 7px 10px;
+		border-bottom: 1px solid #e0e0d0;
+		border-right: 1px solid #e0e0d0;
+	}
+
+		/* última columna sin borde derecho */
+		.table td:last-child {
+			border-right: none;
+		}
+
+	/* filas alternas */
+	.table tbody tr:nth-child(even) {
+		background-color: #f5f5ee;
+	}
+
+	/* hover */
+	.table tbody tr:hover {
+		background-color: #e8f3f5;
+	}
+
+	/* alineaciones útiles */
+	.table .text-right {
+		text-align: right;
+	}
+
+	.table .text-center {
+		text-align: center;
+	}
+
+/* tabla compacta */
+.table-sm th,
+.table-sm td {
+	padding: 5px 8px;
+}
+
+/* tabla con borde resaltado (ejemplo para resultados importantes) */
+.table-highlight {
+	border: 2px solid #1693A5;
+}
+
+/* acciones dentro de tabla */
+.table .btn {
+	padding: 4px 10px;
+	font-size: 13px;
+}
+
+/* ---------- ALERTA / RETROALIMENTACIÓN ---------- */
+.alert {
+	padding: 12px 16px 12px 40px;
+	border-radius: 4px;
+	margin-bottom: 16px;
+	font-size: 14px;
+	font-weight: 500;
+	border-left: 4px solid;
+	position: relative;
+	animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.alert-success {
+	background-color: #d4edda;
+	border-color: #28a745;
+	color: #155724;
+}
+
+.alert-success::before {
+	content: "✓";
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-weight: bold;
+	font-size: 18px;
+	color: #28a745;
+}
+
+.alert-danger {
+	background-color: #f8d7da;
+	border-color: #dc3545;
+	color: #721c24;
+}
+
+.alert-danger::before {
+	content: "✕";
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-weight: bold;
+	font-size: 18px;
+	color: #dc3545;
+}
+
+.alert-warning {
+	background-color: #fff3cd;
+	border-color: #ffc107;
+	color: #856404;
+}
+
+.alert-warning::before {
+	content: "⚠";
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-weight: bold;
+	font-size: 18px;
+	color: #ffc107;
+}
+
+
+.form-header {
+	display: flex;
+	justify-content: space-between; /* separa izquierda y derecha */
+	align-items: center;
+	background-color: #2c8c95; /* tu color */
+	color: white;
+	padding: 15px 20px;
+}
+
+/* Lado izquierdo */
+.header-left h1 {
+	margin: 0;
+	font-size: 20px;
+}
+
+.header-left p {
+	margin: 0;
+	font-size: 12px;
+}
+
+/* Lado derecho (usuario) */
+.header-right {
+	font-size: 14px;
+}
+
+	/* Link logout */
+	.header-right a {
+		color: white;
+		margin-left: 5px;
+		text-decoration: underline;
+	}
+
+/* --- Mejora de tabla de resultados/amortización --- */
+.tabla-amortizacion {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 15px;
+	background-color: #ffffff;
+	border-radius: 6px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+	.tabla-amortizacion th {
+		background-color: #1b6b76;
+		color: #ffffff;
+		font-weight: 600;
+		font-size: 0.82rem;
+		padding: 10px 12px;
+		text-align: right;
+		border-bottom: 2px solid #14525b;
+		white-space: nowrap;
+	}
+
+		.tabla-amortizacion th:first-child,
+		.tabla-amortizacion td:first-child {
+			text-align: center;
+		}
+
+	.tabla-amortizacion td {
+		padding: 8px 12px;
+		font-size: 0.85rem;
+		color: #333333;
+		border-bottom: 1px solid #e9ecef;
+		text-align: right;
+	}
+
+	.tabla-amortizacion tr:nth-child(even) {
+		background-color: #f8f9fa;
+	}
+
+	.tabla-amortizacion tr:hover {
+		background-color: #e9ecef;
+	}
+
+/* Estilos modernos para la tabla de resultados/amortización */
+.tabla-amortizacion {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 15px;
+	background-color: #ffffff;
+	border-radius: 6px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+	.tabla-amortizacion th {
+		background-color: #1b6b76;
+		color: #ffffff;
+		font-weight: 600;
+		font-size: 0.82rem;
+		padding: 10px 12px;
+		text-align: right;
+		border-bottom: 2px solid #14525b;
+		white-space: nowrap;
+	}
+
+		.tabla-amortizacion th:first-child,
+		.tabla-amortizacion td:first-child {
+			text-align: center;
+		}
+
+	.tabla-amortizacion td {
+		padding: 8px 12px;
+		font-size: 0.85rem;
+		color: #333333;
+		border-bottom: 1px solid #e9ecef;
+		text-align: right;
+	}
+
+	.tabla-amortizacion tr:nth-child(even) {
+		background-color: #f8f9fa;
+	}
+
+	.tabla-amortizacion tr:hover {
+		background-color: #e9ecef;
+	}

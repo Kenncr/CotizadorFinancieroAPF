@@ -1,0 +1,1 @@
+﻿EXEC sp_InsertarCtgImpuesto @impuesto = 0.1300

@@ -1,0 +1,70 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="PaginaMaestra.master.cs" Inherits="CotizadorFinancieroAPF.Vistas.PaginaMaestra" %>
+
+<%@ Register Src="~/Vistas/Menu.ascx" TagPrefix="uc1" TagName="Menu" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Sistema Cotizador Financiero APF</title>
+
+    <link href="/Estilos/CotizadorEstilos.css" rel="stylesheet" type="text/css" />
+    <link href="/Estilos/SelectorPlazosEstilos.css" rel="stylesheet" type="text/css" />
+
+    <script src="/Scripts/SelectorPlazos.js"></script>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="form-card">
+
+            <!-- HEADER -->
+            <div class="form-header">
+                <div class="header-left">
+                    <h1>Sistema Cotizador Financiero APF</h1>
+                    <p>Plataforma de gestión financiera</p>
+                </div>
+
+                <div class="header-right">
+                    <asp:Label ID="lblUsuario" runat="server" />
+                    |
+                <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click">
+                    Cerrar Sesion
+                </asp:LinkButton>
+                </div>
+            </div>
+
+            <!-- BODY -->
+            <div class="form-body">
+
+                <div style="display: flex; gap: 20px;">
+
+                    <!-- MENU -->
+                    <div style="width: 220px;">
+                        <uc1:Menu ID="Menu1" runat="server" />
+                    </div>
+
+                    <!-- CONTENIDO -->
+                    <div style="flex: 1;">
+                        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="form-footer">
+                Sistema APF 
+           
+            </div>
+
+        </div>
+
+    </form>
+</body>
+</html>
